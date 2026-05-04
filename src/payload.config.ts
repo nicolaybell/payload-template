@@ -11,6 +11,7 @@ import { Projects } from './collections/Projects'
 import { People } from './collections/People'
 import { Pages } from './collections/Pages'
 import { Posts } from './collections/Posts'
+import { migrations } from './migrations'
 
 const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
@@ -32,7 +33,7 @@ export default buildConfig({
     pool: {
       connectionString: process.env.DATABASE_URL || '',
     },
-    push: true,
+    prodMigrations: migrations,
   }),
   sharp,
   plugins: [],
